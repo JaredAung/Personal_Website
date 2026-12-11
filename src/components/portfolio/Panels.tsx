@@ -134,7 +134,7 @@ const CHICO_CHATBOT_BULLETS = [
 ] as const;
 
 const GAITORGATE_BULLETS = [
-  "Led a team of <b>6</b> over a 4-month period to develop and deploy a production-grade search platform for <b>200+ AI tools</b>, <b>winning 1st place out of 12 teams</b> in a software engineering competition.",
+  "Led a team of <b>6</b> over a 4-month period to develop and deploy a production-grade search platform for <b>~190 AI tools</b>, <b>winning 1st place out of 12 teams</b> in a software engineering competition.",
   "Architected a <b>14-table relational MySQL database</b> and search pipeline supporting ~190 AI tools and <b>500+ keywords</b>, implementing FULLTEXT and foreign-key indexes for efficient search and data retrieval.",
   "Developed <b>Flask API endpoints</b> for authentication, query execution, and user-uploaded tool ingestion, validating system reliability through <b>20+ student testers</b>.",
 ] as const;
@@ -151,14 +151,17 @@ function ProjectTitleWithRepo({
   repoHref,
   presentationHref,
   siteHref,
+  date,
 }: {
   title: string;
   description: string;
   repoHref: string;
   presentationHref?: string;
   siteHref?: string;
+  date?: string;
 }) {
   return (
+    <div>
     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
       <h3 className="min-w-0 flex-1 text-lg text-slate-900 dark:text-slate-100">
         <span className="font-normal">{title}:</span>{" "}
@@ -207,6 +210,10 @@ function ProjectTitleWithRepo({
           </span>
         )}
       </div>
+    </div>
+      {date ? (
+        <p className="mt-1 text-base text-slate-500 dark:text-slate-500">{date}</p>
+      ) : null}
     </div>
   );
 }
@@ -371,7 +378,7 @@ function professionalInner() {
             SWE Teaching Assistant — San Francisco State University
           </h3>
           <p className="shrink-0 text-base text-slate-500 dark:text-slate-500">
-            September 2026 – Current
+            September 2026 – Present
           </p>
         </header>
         <BulletList items={SWE_TA_BULLETS} />
@@ -380,10 +387,10 @@ function professionalInner() {
       <article>
         <header className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
           <h3 className="text-lg font-medium text-slate-900 dark:text-slate-100">
-            Full-Stack Engineer — Develop for Good
+            Full-Stack Engineering Intern — Develop for Good
           </h3>
           <p className="shrink-0 text-base text-slate-500 dark:text-slate-500">
-            May 2026 – Present
+            May 2026 – July 2026
           </p>
         </header>
         <div className={projectMeta}>
@@ -472,9 +479,14 @@ export function AgentFieldOpenSourcePanel({
       </h2>
       <div className={`${contentSectionBody} ${contentNestedStack}`}>
         <div>
-          <h3 className={openSourceHeading}>
-            LibreDB Studio (1k + Github stars) — fix: Redis Operations Metrics Display
-          </h3>
+          <header className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
+            <h3 className={openSourceHeading}>
+              LibreDB Studio (1.3k + Github stars) — fix: Redis Operations Metrics Display
+            </h3>
+            <p className="shrink-0 text-base text-slate-500 dark:text-slate-500">
+              October 2026
+            </p>
+          </header>
           <p className={openSourceBody}>
             Fixed the Redis Admin “Run Info” action so the{" "}
             <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm text-slate-800 dark:bg-slate-800 dark:text-slate-200">
@@ -519,7 +531,7 @@ export function AgentFieldOpenSourcePanel({
         {includeDistribution ? (
           <div>
             <h3 className={openSourceHeading}>
-              LibreDB Studio (1k + Github stars) — docs: Scoop Distribution Guide
+              LibreDB Studio (1.3k + Github stars) — docs: Scoop Distribution Guide
             </h3>
             <p className={openSourceBody}>
               Added the Scoop Extras listing to the channel inventory and
@@ -556,7 +568,8 @@ function projectsSubsections(includeBoard2Board: boolean) {
           repoHref={PROJECT_REPO_LINKS.recipeKitchen}
           siteHref={RECIPE_KITCHEN_SITE_URL}
           title="Recipe Kitchen"
-          description="Multimodal Reel-to-Recipe Platform"
+          description="Multimodal Recipe Extractor for Facebook reels"
+          date="September 2026 – October 2026"
         />
         <div className={projectMeta}>
           <p>
@@ -590,6 +603,7 @@ function projectsSubsections(includeBoard2Board: boolean) {
           presentationHref={CHICO_PRESENTATION_URL}
           title="Chico State University Chatbot"
           description="DxHub AI Summer Camp at Cal Poly San Luis Obispo"
+          date="July 2026"
         />
         <div className={projectMeta}>
           <p>
@@ -606,10 +620,11 @@ function projectsSubsections(includeBoard2Board: boolean) {
           repoHref={PROJECT_REPO_LINKS.gaitorGate}
           title="GaitorGate"
           description="Full-Stack Search Engine for AI Tools"
+          date="February 2025 – May 2025"
         />
         <div className={projectMeta}>
           <p className={projectMetaLabel}>
-            Team Lead + Backend/Database Engineer
+            Product Manager/Backend Engineer
           </p>
           <p>
             <span className={projectMetaLabel}>Tech stack:</span> LAMP stack,
